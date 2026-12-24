@@ -121,7 +121,7 @@ Free plans change often. If a model stops working, Bolo simply moves on to the n
 
 Your app is live at `https://<your-project>.pages.dev`. Share that link. On a phone, people tap **Install app** (Android) or **Share → Add to Home Screen** (iPhone).
 
-> Note: Cloudflare's drag-and-drop upload does not run the `functions` folder, so use the GitHub method above (or `npx wrangler pages deploy .` if you use a terminal).
+> Note: Cloudflare's drag-and-drop upload does not run the `functions` folder, so use the GitHub method above (or `npx wrangler deploy` if you use a terminal).
 
 ### 4. Protect your free quota (recommended)
 
