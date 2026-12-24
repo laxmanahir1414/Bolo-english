@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers settings for Bolo.
+  // "name" must match the Worker's name in your Cloudflare dashboard.
+  "name": "bolo-english",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

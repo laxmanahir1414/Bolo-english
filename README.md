@@ -1,11 +1,28 @@
 # Bolo — website + app, ready to host
 
+## Deploy on Cloudflare (Workers — recommended)
+
+The project is set up as a Cloudflare **Worker**, so Cloudflare's "Import a repository" deploys it as it is:
+- `public/` holds the website and app
+- `src/worker.js` runs the AI partner at `/api/chat`
+- `wrangler.jsonc` has the settings
+
+1. In Cloudflare: **Workers & Pages → Create → Import a repository →** choose `Bolo-english`.
+2. Leave the build command empty. The deploy command is `npx wrangler deploy` (the default).
+3. Your Worker's name must match `"name"` in `wrangler.jsonc` (currently `bolo-english`). If your Worker has a different name, change that line.
+4. AI keys: open the Worker, then **Settings → Variables and Secrets**, and add `GROQ_API_KEY` + `GROQ_MODEL` (and/or the Gemini or OpenRouter pair). Choose **Secret** for keys. Without keys, the app uses its built-in offline partner.
+
+Your site will be at `https://bolo-english.<your-subdomain>.workers.dev`.
+
+*Using Cloudflare **Pages** instead?* Set **Build output directory** to `public` and leave the build command empty. The `functions` folder is picked up automatically.
+
+
 This folder is the **complete website**:
 
 | Address | What it is |
 |---|---|
-| `/` | Home page for Indian learners, in English + Hindi: problem, method, 30-day course, features, sentence-pattern demo, install steps, FAQ |
-| `/app/` | The Bolo app itself (installable on phones) |
+| `/` (`public/index.html`) | Home page for Indian learners, in English + Hindi: problem, method, 30-day course, features, sentence-pattern demo, install steps, FAQ |
+| `/app/` (`public/app/`) | The Bolo app itself (installable on phones) |
 | `/privacy.html` | Privacy page in plain words. **Add your contact email at the bottom.** |
 | `/404.html` | Friendly "page not found" |
 | `/api/chat` | The free AI partner (`functions/api/chat.js`) |
@@ -39,7 +56,7 @@ It doesn't teach grammar. It makes learners speak, every day:
   6. **Real conversation**: a short role-play with the AI partner using today's phrases.
   7. **Remember**: earlier phrases come back as Hindi, and you say the English from memory (after 1, 3, 7, 14 and 30 days).
   8. **Today's mission**: one real-life task in Hindi, e.g. "say thank you in English 3 times today".
-  All lessons are in `app/js/course-data.js`, so you can edit them or add more.
+  All lessons are in `public/app/js/course-data.js`, so you can edit them or add more.
 
 - **Sentence patterns**: 78 patterns and 390 everyday sentences, each with a Hindi meaning:
   - all 12 tenses, plus *going to*, *about to* and future plans
@@ -48,7 +65,7 @@ It doesn't teach grammar. It makes learners speak, every day:
   - every common use of **get**: receive, become, reach, get married, get it done, get to, get used to, and the phrasal verbs
   - *have / make / let*, all 4 *if* sentences, *unless*, *I wish*, passive voice, questions (tag, indirect, how long…), reported speech, *too / enough*, *since / for / ago*, and more
 
-  Each pattern explains when to use it in Hindi and shows the shape of the sentence. Learners hear each sentence, say it and get a match score, then **say all 5 from the Hindi** and can add them to their daily review. Search works in English or Hindi ("had been", "get", "काश"). Edit the content in `app/js/patterns-data.js`.
+  Each pattern explains when to use it in Hindi and shows the shape of the sentence. Learners hear each sentence, say it and get a match score, then **say all 5 from the Hindi** and can add them to their daily review. Search works in English or Hindi ("had been", "get", "काश"). Edit the content in `public/app/js/patterns-data.js`.
 - **Talk**: real conversations with an AI partner in 15 situations (job interview, calling your manager, customer care, restaurant, airport and more). The partner speaks, the learner answers by voice. There are no grammar corrections, only an occasional "more natural way to say it" tip. If the learner gets stuck, they tap **I'm stuck**. Hands-free mode works like a phone call.
 - **Speak 60**: talk on one topic for 30, 60 or 90 seconds without stopping. The app shows words per minute, the longest silence and filler sounds, and compares the result with your personal best.
 - **Phrases**: hear a natural phrase, say it back, and get a match score. **Lifelines** are phrases for when your mind goes blank, and **My phrases** holds tips saved from conversations.
@@ -130,22 +147,23 @@ Speech recognition is done by the browser maker's service (Google in Chrome, App
 
 ## Change the content
 
-Everything is in `app/js/data.js`: situations, topics, phrases, lifelines and badges. Add a new situation by copying one block and changing the text. No other file needs to change.
+Everything is in `public/app/js/data.js`: situations, topics, phrases, lifelines and badges. Add a new situation by copying one block and changing the text. No other file needs to change.
 
 ## Files
 
 ```
-index.html, privacy.html, 404.html   the website
-assets/social.png                    share picture
-app/index.html                       app shell
-app/css/app.css                      app design
-app/js/app.js                        screens and logic
-app/js/data.js                       Talk situations, Speak 60 topics, phrases
-app/js/course-data.js                the 30-day course
-app/js/patterns-data.js              the 78 sentence patterns
-app/js/speech.js                     free browser speech in/out
-app/js/ai.js                         AI partner + offline partner
-app/sw.js, app/manifest.webmanifest, app/icons/   installable app + offline
+wrangler.jsonc, src/worker.js        Cloudflare Worker settings + entry
+public/index.html, privacy.html, 404.html   the website
+public/assets/social.png             share picture
+public/app/index.html                       app shell
+public/app/css/app.css                      app design
+public/app/js/app.js                        screens and logic
+public/app/js/data.js                       Talk situations, Speak 60 topics, phrases
+public/app/js/course-data.js                the 30-day course
+public/app/js/patterns-data.js              the 78 sentence patterns
+public/app/js/speech.js                     free browser speech in/out
+public/app/js/ai.js                         AI partner + offline partner
+public/app/sw.js, app/manifest.webmanifest, app/icons/   installable app + offline
 functions/api/chat.js                free AI providers with automatic fallback (Cloudflare)
-_headers                             allows the microphone
+public/_headers                      allows the microphone
 ```
