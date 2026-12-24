@@ -29,7 +29,9 @@ This folder is the **complete website**:
 | `robots.txt`, `sitemap.xml` | For Google. **Replace `YOUR-DOMAIN` with your address.** |
 | `assets/social.png` | Picture shown when someone shares your link on WhatsApp / Facebook |
 
-**Before you launch, change three things:**
+**Live at https://bolo-english.laxmanahir.workers.dev** — the sitemap, robots file and share picture already use this address. If you add your own domain later, replace it in those three places.
+
+**Before you launch, check these:**
 1. In `sitemap.xml` and `robots.txt`, replace `YOUR-DOMAIN` with your real address (e.g. `bolo.pages.dev` or `boloenglish.in`).
 2. In `privacy.html`, replace "add your contact email here" with your email.
 3. In `index.html`, change `og:image` to the full address: `https://YOUR-DOMAIN/assets/social.png`. Without the full address, WhatsApp can't show the picture.
